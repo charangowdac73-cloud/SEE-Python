@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Manager Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2>Leave Manager</h2>
+
+    <span>Manager: {{ request.user.username }}</span>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</div>
+
+<div class="container">
+
+    <h1>Manager Dashboard</h1>
+
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    <h2>Pending Leave Requests</h2>
+
+    <table>
+
+        <tr>
+            <th>Employee</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Days</th>
+            <th>Reason</th>
+            <th>Action</th>
+        </tr>
+
+        {% for leave in pending_requests %}
+
+        <tr>
+
+            <td>{{ leave.employee.username }}</td>
+
+            <td>{{ leave.from_date }}</td>
+
+            <td>{{ leave.to_date }}</td>
+
+            <td>{{ leave.days }}</td>
+
+            <td>{{ leave.reason }}</td>
+
+            <td>
+
+                <a href="{% url 'approve_leave' leave.id %}">
+                    Approve
+                </a>
+
+                |
+
+                <a href="{% url 'reject_leave' leave.id %}">
+                    Reject
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6">No pending requests.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <h2>All Leave Requests</h2>
+
+    <table>
+
+        <tr>
+            <th>Employee</th>
+            <th>Days</th>
+            <th>Status</th>
+        </tr>
+
+        {% for leave in all_requests %}
+
+        <tr>
+
+            <td>{{ leave.employee.username }}</td>
+
+            <td>{{ leave.days }}</td>
+
+            <td>{{ leave.status }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
